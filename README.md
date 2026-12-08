@@ -60,8 +60,8 @@ The moment you look at them, or the doorbell rings, they are wide awake – no w
 | 24 cameras (6 × 4) | layout "1 large + 7" |
 | ![Full view with Home Assistant buttons](docs/images/single_buttons.jpg) | ![Choose layout](docs/images/dlg_layout.jpg) |
 | full view with Home Assistant buttons | choose a layout |
-| ![Camera settings](docs/images/dlg_camera.jpg) | ![German with thumbnail strip](docs/images/grid_de_strip.jpg) |
-| camera settings | German, thumbnail strip |
+| ![Camera settings](docs/images/dlg_camera.jpg) | ![Thumbnail strip](docs/images/grid_strip.jpg) |
+| camera settings | thumbnail strip for cameras that do not fit |
 
 ## Download and start
 
