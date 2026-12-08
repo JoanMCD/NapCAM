@@ -59,7 +59,7 @@ sind sie hellwach – ohne Wartezeit, bis der Stream läuft.
 |---|---|
 | ![24 Kameras](docs/images/grid.jpg) | ![1 groß + 7 klein](docs/images/layout_big.jpg) |
 | 24 Kameras (6 × 4) | Layout „1 groß + 7“ |
-| ![Vollansicht mit Home-Assistant-Tasten](docs/images/single_buttons.jpg) | ![Layout wählen](docs/images/dlg_layout.jpg) |
+| ![Vollansicht mit Home-Assistant-Tasten](docs/images/single_buttons.jpg) | ![Layout wählen](docs/images/dlg_layout_de.jpg) |
 | Vollansicht mit Home-Assistant-Tasten | Layout wählen |
 | ![Kamera-Einstellungen](docs/images/dlg_camera.jpg) | ![Bildleiste](docs/images/grid_de_strip.jpg) |
 | Kamera-Einstellungen | Bildleiste für Kameras, die nicht ins Raster passen |
