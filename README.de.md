@@ -78,8 +78,7 @@ Voraussetzung: Windows 10 oder 11, 64 Bit.
 ### Ohne eigene Kameras ausprobieren
 
 Im Download liegt eine Demo mit 24 öffentlichen Webcams aus US-Nationalparks und Vulkan-Observatorien
-(Grand Canyon, Washington Monument, Crater Lake, Kilauea …): `demo
-apcam.xml` **vor dem ersten Start** neben
+(Grand Canyon, Washington Monument, Crater Lake, Kilauea …): `demo/napcam.xml` **vor dem ersten Start** neben
 `napcam.exe` kopieren (oder Ihre `napcam.xml` damit ersetzen) und NapCam starten.
 Die Kameras stehen in [demo/CAMERAS.md](demo/CAMERAS.md).
 
