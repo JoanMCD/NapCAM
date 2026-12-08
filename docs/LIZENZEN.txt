@@ -1,0 +1,46 @@
+NapCam – verwendete Komponenten und Lizenzen / components and licences
+=========================================================================
+
+NapCam selbst: freie Software, MIT-Lizenz (siehe LICENSE) / NapCam itself: free software, MIT licence.
+
+Bibliotheken (in napcam.exe enthalten):
+  egui, eframe, egui-winit, egui_glow, epaint, emath ..... MIT OR Apache-2.0
+  winit, glutin, glutin-winit, glow, raw-window-handle .... Apache-2.0 / MIT
+  openh264 / openh264-sys2 (Rust-Anbindung, lädt die DLL) . BSD-2-Clause
+  bzip2-rs (Entpacken der Cisco-Datei) .................... MIT OR Apache-2.0
+  retina (RTSP-Client) .................................... MIT OR Apache-2.0
+  tokio, futures, bytes ................................... MIT
+  rumqttc (MQTT) .......................................... Apache-2.0
+  tray-icon, muda ......................................... MIT OR Apache-2.0
+  rfd ..................................................... MIT
+  image, png, zune-jpeg ................................... MIT OR Apache-2.0
+  ureq (HTTP/HTTPS), native-tls, schannel ................. MIT OR Apache-2.0
+  quick-xml ............................................... MIT
+  serde, serde_json, toml ................................. MIT OR Apache-2.0
+  chrono, url, dirs, base64, sha1, log .................... MIT OR Apache-2.0
+  windows-sys ............................................. MIT OR Apache-2.0
+  option-ext (über dirs) .................................. MPL-2.0 (unverändert, Quelle: crates.io)
+  self_cell ............................................... Apache-2.0 (gewählt aus Apache-2.0 OR GPL-2.0)
+  weitere kleine Hilfsbibliotheken ........................ MIT / Apache-2.0 / BSD / Zlib / ISC / Unicode-3.0
+
+Schriften (in napcam.exe enthalten):
+  Ubuntu Light ............................................ Ubuntu Font Licence 1.0
+  Hack .................................................... MIT / Bitstream Vera Licence
+  Noto Emoji .............................................. SIL Open Font Licence 1.1
+  emoji-icon-font ......................................... MIT
+
+Optional, NICHT enthalten, selbst beschaffen (Ordner "ffmpeg" neben NapCam):
+  ffmpeg ................................................... LGPL-2.1+ oder GPL, je nach Build
+  NapCam startet ffmpeg nur als getrenntes Programm (H.265, Hardware-Dekodierung).
+
+Wird zur Laufzeit von Cisco geladen (nicht in napcam.exe, nicht im Quellcode):
+  OpenH264-Decoder (Cisco Systems), Datei openh264-2.7.0-win64.dll ... BSD-2-Clause
+  Quelle: http://ciscobinary.openh264.org/  – Prüfsumme wird beim Laden kontrolliert.
+  Cisco übernimmt die H.264-Patentgebühren nur für die von Cisco selbst verteilten
+  Binärdateien; NapCam verteilt die Datei deshalb nicht weiter, sondern lässt jeden
+  Nutzer sie direkt bei Cisco laden.
+
+H.264/H.265 sind patentbelastete Verfahren (für H.265 gilt das für ffmpeg, s. o.).
+
+Die vollständigen Lizenztexte der Bibliotheken finden sich in deren Quellpaketen
+(crates.io) bzw. unter https://opensource.org/licenses/.

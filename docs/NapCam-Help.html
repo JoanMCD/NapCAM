@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NapCam – Manual</title>
+<style>
+ body{font-family:Segoe UI,Arial,sans-serif;max-width:900px;margin:2em auto;padding:0 1em;line-height:1.5;color:#222;background:#fafafa}
+ h1{border-bottom:3px solid #2d6da3;padding-bottom:.2em} h2{margin-top:2em;color:#2d6da3;border-bottom:1px solid #ccc}
+ code,pre{background:#eef1f4;border-radius:4px} code{padding:1px 4px} pre{padding:10px;overflow:auto;font-size:13px}
+ table{border-collapse:collapse;margin:.5em 0} td,th{border:1px solid #ccc;padding:4px 8px;text-align:left;vertical-align:top} th{background:#e7edf3}
+ .small{color:#666;font-size:90%} nav a{margin-right:1em}
+</style>
+</head>
+<body>
+<h1>NapCam – Manual</h1>
+<p class="small">Version {{VERSION}} · built {{BUILD_DATE}}</p>
+<nav><a href="#start">Start</a><a href="#usage">Usage</a><a href="#cameras">Cameras</a><a href="#layouts">Layouts</a><a href="#recording">Recording</a><a href="#decoder">Decoders</a><a href="#home-assistant">Home Assistant</a><a href="#passwords">Passwords</a><a href="#files">Files</a><a href="#problems">Problems</a></nav>
+
+<h2 id="start">What NapCam does</h2>
+<p>NapCam shows up to 24 network cameras. The overview uses the small stream (sub stream), the full view and recordings use the main stream.
+Cameras that are not visible stay connected but are not decoded – they cost almost no CPU and appear instantly.
+The window lives in the notification area (tray): <b>✕ does not quit</b>, it hides NapCam there. Quit via right-click → <i>Quit</i> or the tray menu.</p>
+
+<h2 id="usage">Usage</h2>
+<table>
+<tr><th>Action</th><th>Effect</th></tr>
+<tr><td>Double-click a camera</td><td>full view of that camera (main stream); double-click again: back to the overview</td></tr>
+<tr><td>Mouse wheel over a picture</td><td>zoom at the mouse position. Move (pan) the zoomed picture: <b>drag with the middle mouse button (wheel pressed)</b>; in the full view the left button works too. A short click of the middle button resets the zoom.</td></tr>
+<tr><td>Arrows at the left/right edge (full view)</td><td>previous / next camera (can be switched off in Settings → View)</td></tr>
+<tr><td>Click a small tile (layout with big tiles)</td><td>moves the camera into a big tile; with several big tiles they are filled in turn</td></tr>
+<tr><td>Drag a tile onto another (left button)</td><td>swaps them (the order is saved) – also when the picture is zoomed in</td></tr>
+<tr><td>More cameras than places in the layout</td><td>“+N cameras” is shown at the edge. Move the mouse to the <b>lower edge</b>: a strip with live mini pictures of the other cameras slides up. Click = full view, drag onto a tile = swap.</td></tr>
+<tr><td>Right-click</td><td>context menu: full view, recording, snapshot, edit camera, camera web page, layout, tour, picture fit, view, settings, help, lock, quit</td></tr>
+<tr><td>Keys</td><td><code>1</code>–<code>9</code> camera · <code>0</code>/<code>Backspace</code> overview · <code>←</code>/<code>→</code>, <code>PgUp</code>/<code>PgDn</code>, <code>Space</code> page · <code>Esc</code> back · <code>F11</code> window full screen · <code>Ctrl+R</code> record · <code>Ctrl+S</code> snapshot · <code>Ctrl+E</code> settings · <code>Ctrl+T</code> toolbar</td></tr>
+<tr><td>Tour</td><td>shows the cameras one after another (seconds per camera in the settings); <code>Esc</code> stops</td></tr>
+</table>
+
+<h2 id="cameras">Setting up cameras</h2>
+<p>Right-click a camera → <i>Edit camera</i> (it is preselected) or Settings → <i>Cameras</i>. Main stream e.g. <code>rtsp://192.168.1.20:554/Streaming/Channels/101</code> (Hikvision), <code>rtsp://IP/axis-media/media.amp</code> (Axis), <code>rtsp://IP:554/h264Preview_01_main</code> (Reolink); sub stream e.g. <code>…/102</code>. User and password are stored encrypted; <code>user:password@</code> inside an address is moved there automatically.
+<b>Stream via ffmpeg</b> source: for anything ffmpeg can read, above all HLS addresses (<code>https://…/playlist.m3u8</code>, e.g. road cameras of transport authorities); “Automatic” recognises <code>.m3u8</code>, <code>rtmp://</code> etc. Needs ffmpeg (see Decoders). The picture runs only while the camera is visible (up to 960 px wide, 15 frames/s); parked streams are disconnected and restarted when shown (1-3 s). Short mp4 clips are looped. Recording is not possible with this source.
+Each camera can have its own picture fit (as in the settings / whole picture / fill / stretch). HTTP and HTTPS JPEG-snapshot and MJPEG cameras work too, e.g. public webcams of parks, weather services and road authorities (set the snapshot interval to suit).
+<b>Take over</b> reads cameras from other programs (iSpy/Agent DVR <code>objects.xml</code>, settings files, pasted text); <b>ONVIF search</b> finds cameras in the network.
+H.264 is decoded with Cisco's OpenH264 file (see <a href="#decoder">Decoders</a>); H.265 needs <b>ffmpeg</b> (<code>ffmpeg.exe</code> in a folder <code>ffmpeg</code> next to NapCam, or installed system-wide).</p>
+
+<h2 id="layouts">Layouts</h2>
+<p>Order: Settings → View → <i>Move cameras that have been offline for a while to the end</i> (off by default, time adjustable, default 10 minutes without a picture): failed cameras move to the end (and into the mini picture strip), working ones move up. The saved order is not changed.</p>
+<p>Right-click → <i>Layout …</i>: grids (1 to 24), layouts with 1, 2 or 3 big tiles (big tiles show the main stream) and your own layouts. Own layouts: Settings → <i>Own layouts</i> → <i>+ New</i>, choose columns/rows, drag over several cells to make a big tile; click a big tile to remove it.</p>
+
+<h2 id="recording">Recording and snapshots</h2>
+<p>The main stream is recorded without re-encoding: H.264/H.265 as MP4 (playable even after a crash, new file every N minutes), MJPEG as <code>.mjpeg</code>. Snapshots are saved as PNG in the same folder.</p>
+
+<h2 id="home-assistant">Home Assistant (MQTT)</h2>
+<p>Settings → <i>Home Assistant (MQTT)</i>: broker (usually the Home Assistant Mosquitto add-on), port 1883, user, password. With discovery Home Assistant gets a button “… anzeigen” per camera plus “Overview”, “Hide” and a sensor “View”.</p>
+<table>
+<tr><th>Topic</th><th>Payload</th><th>Effect</th></tr>
+<tr><td><code>napcam/show</code></td><td><code>frontdoor</code> (id, name or number)</td><td>window to the front (also from the tray), camera large</td></tr>
+<tr><td><code>napcam/show</code></td><td><code>{"camera":"frontdoor","timeout":60}</code></td><td>back to the overview after 60 s (and to the tray if it was there)</td></tr>
+<tr><td><code>napcam/show</code></td><td><code>{"cameras":["frontdoor","garden"]}</code></td><td>several cameras large at once</td></tr>
+<tr><td><code>napcam/show</code></td><td><code>{"name":"Doorbell","url":"rtsp://…","username":"…","password":"…"}</code></td><td>shows a camera that is not set up in NapCam</td></tr>
+<tr><td><code>napcam/buttons/&lt;camera&gt;</code></td><td><code>[{"id":"open","label":"Open door","color":"#2e7d32"}]</code>; empty = remove</td><td>up to 3 buttons on/below the picture</td></tr>
+<tr><td><code>napcam/command</code></td><td><code>grid</code>, <code>show</code>, <code>hide</code>, <code>toggle</code>, <code>record_start &lt;cam&gt;</code>, <code>record_stop &lt;cam&gt;</code>, <code>snapshot &lt;cam&gt;</code>, <code>settings</code>, <code>quit</code></td><td>commands</td></tr>
+<tr><td><code>napcam/event</code>, <code>napcam/event/&lt;camera&gt;</code></td><td><code>{"camera":…,"button":…,"label":…}</code> / button id</td><td><b>from NapCam</b>: a button was pressed</td></tr>
+<tr><td><code>napcam/status</code>, <code>napcam/state</code></td><td><code>online</code>/<code>offline</code>; <code>{"view":…,"visible":…,"recording":[…]}</code></td><td><b>from NapCam</b></td></tr>
+</table>
+<p>Button fields: <code>id</code>, <code>label</code>, <code>color</code> (<code>#rrggbb</code> or red, green, blue, orange, yellow, grey, purple, black, white), <code>text_color</code>, <code>hide_on_press</code>; <code>timeout</code> removes them after N seconds.</p>
+<pre>automation:
+  - alias: "Doorbell shows camera"
+    trigger:
+      - platform: state
+        entity_id: binary_sensor.doorbell
+        to: "on"
+    action:
+      - action: mqtt.publish
+        data:
+          topic: napcam/show
+          payload: >-
+            {"camera": "frontdoor", "timeout": 60,
+             "buttons": [{"id": "open", "label": "Open door", "color": "#2e7d32", "hide_on_press": true}]}
+  - alias: "NapCam: open door"
+    trigger:
+      - platform: mqtt
+        topic: napcam/event/frontdoor
+        payload: open
+    action:
+      - action: lock.unlock
+        target:
+          entity_id: lock.frontdoor</pre>
+
+<h2 id="passwords">Passwords</h2>
+<p>Settings → <i>View &amp; behaviour</i> → <i>Access protection</i>: a password for viewing (whole program) and/or for the settings; only a salted hash is stored. Forgotten: quit NapCam and clear <code>&lt;view_password&gt;</code> / <code>&lt;settings_password&gt;</code> in <code>napcam.xml</code>.</p>
+
+<h2 id="files">Files in the program folder</h2>
+<p><code>napcam.xml</code> (settings; camera passwords encrypted for your Windows account – <code>dpapi:…</code>; a plain password typed in is encrypted on the next save), <code>lang\en.lang</code> (English texts; copy as template for more languages), <code>ffmpeg\ffmpeg.exe</code> (optional), this manual, <code>LIZENZEN.txt</code>.
+Command line: <code>napcam --tray</code>, <code>napcam --repair-recordings [folder]</code>, <code>napcam --check-recording file.mp4 [picture.png]</code>, <code>napcam --fetch-decoder</code>, <code>napcam --probe-all</code>, <code>napcam --probe &lt;address&gt; [picture.png]</code>.</p>
+
+<h2 id="decoder">Decoders: H.264 (Cisco) and ffmpeg (external)</h2>
+<p><b>H.264</b> (almost all cameras): for licensing reasons NapCam does not contain a decoder; it downloads <b>Cisco's official OpenH264 file</b> (<code>openh264-2.7.0-win64.dll</code>, about 1 MB, BSD licence). When it is first needed NapCam asks; one click on <i>Download from Cisco now</i> fetches the file from <code>ciscobinary.openh264.org</code>, checks it against Cisco's checksums and puts it next to <code>napcam.exe</code>. Nothing is downloaded before that. Cisco pays the H.264 patent fees only for files downloaded from Cisco itself – so every user downloads it there directly.
+Alternatives: <i>Choose file myself</i> (a file obtained from Cisco), Settings → View → <i>H.264 decoder (Cisco)</i>, or <code>napcam --fetch-decoder</code> on the command line. Offline PC: download <code>openh264-2.7.0-win64.dll.bz2</code> from the Cisco address on another PC, unpack it and put it next to <code>napcam.exe</code>.</p>
+<p><b>ffmpeg</b> is <b>not included</b> and optional. It is started as a separate program for <b>H.265</b>, for hardware decoding (“Everything via ffmpeg”) and as a fallback when the built-in decoder fails on a camera – or when the Cisco file is missing. NapCam looks for ffmpeg in this order: 1. the path in Settings → View → <i>ffmpeg</i> (button <i>Choose …</i>), 2. <code>ffmpeg\ffmpeg.exe</code> or <code>ffmpeg.exe</code> next to <code>napcam.exe</code>, 3. the PATH. Get it from <a href="https://www.gyan.dev/ffmpeg/builds/">gyan.dev/ffmpeg/builds</a> or <code>winget install Gyan.FFmpeg</code>. NapCam only needs <code>ffmpeg.exe</code> (not ffprobe); a small build with just H.264/H.265 is enough. ffmpeg is LGPL/GPL depending on the build.</p>
+
+<h2 id="problems">Problems</h2>
+<p>“Camera does not answer”: camera off / wrong IP. “Login refused”: check user/password. “Camera closed the connection”: too many simultaneous connections. “H.265 needs ffmpeg”: provide ffmpeg or set the camera's sub stream to H.264. Picture errors: damaged packets from the camera are skipped; switching off “H.264+ / smart codec” in the camera often helps.</p>
+</body>
+</html>

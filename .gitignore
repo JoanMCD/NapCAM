@@ -1,0 +1,10 @@
+/target
+/dist
+*.xml.kaputt
+*.xml.tmp
+napcam.xml
+/shots
+/recordings
+*.dll
+/ffmpeg
+/lang/*.lang.bak

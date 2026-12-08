@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>NapCam – Anleitung</title>
+<style>
+ body{font-family:Segoe UI,Arial,sans-serif;max-width:900px;margin:2em auto;padding:0 1em;line-height:1.5;color:#222;background:#fafafa}
+ h1{border-bottom:3px solid #2d6da3;padding-bottom:.2em} h2{margin-top:2em;color:#2d6da3;border-bottom:1px solid #ccc}
+ code,pre{background:#eef1f4;border-radius:4px} code{padding:1px 4px} pre{padding:10px;overflow:auto;font-size:13px}
+ table{border-collapse:collapse;margin:.5em 0} td,th{border:1px solid #ccc;padding:4px 8px;text-align:left;vertical-align:top} th{background:#e7edf3}
+ .small{color:#666;font-size:90%} nav a{margin-right:1em}
+</style>
+</head>
+<body>
+<h1>NapCam – Anleitung</h1>
+<p class="small">Version {{VERSION}} · erstellt {{BUILD_DATE}}</p>
+<nav><a href="#start">Start</a><a href="#bedienung">Bedienung</a><a href="#kameras">Kameras</a><a href="#layouts">Layouts</a><a href="#aufnahme">Aufnahme</a><a href="#decoder">Decoder</a><a href="#home-assistant">Home Assistant</a><a href="#schutz">Passwörter</a><a href="#dateien">Dateien</a><a href="#probleme">Probleme</a></nav>
+
+<h2 id="start">Was NapCam macht</h2>
+<p>NapCam zeigt bis zu 24 Netzwerkkameras. In der Übersicht läuft der kleine Stream (Substream), in der Vollansicht und bei der Aufnahme der große (Hauptstream).
+Kameras, die gerade nicht zu sehen sind, bleiben verbunden, werden aber nicht dekodiert – sie kosten fast keine Rechenleistung und sind beim Umschalten sofort da.
+Das Fenster sitzt im Infobereich (Systray): <b>✕ schließt nicht</b>, sondern legt NapCam dorthin. Beenden über Rechtsklick → <i>Beenden</i> oder das Tray-Menü.</p>
+
+<h2 id="bedienung">Bedienung</h2>
+<table>
+<tr><th>Aktion</th><th>Wirkung</th></tr>
+<tr><td>Doppelklick auf eine Kamera</td><td>Vollansicht dieser Kamera (Hauptstream); erneuter Doppelklick: zurück zur Übersicht</td></tr>
+<tr><td>Mausrad über dem Bild</td><td>Zoom an der Mausposition. Verschieben (Schwenken) des vergrößerten Bildes: <b>mittlere Maustaste (Mausrad gedrückt) ziehen</b>, in der Vollansicht geht auch die linke Taste. Ein kurzer Klick auf die mittlere Taste setzt den Zoom zurück.</td></tr>
+<tr><td>Pfeile am linken/rechten Bildrand (Vollansicht)</td><td>vorige / nächste Kamera (abschaltbar unter Einstellungen → Ansicht)</td></tr>
+<tr><td>Klick auf eine kleine Kachel (Layout mit großen Kacheln)</td><td>holt die Kamera in eine große Kachel; bei mehreren großen abwechselnd</td></tr>
+<tr><td>Kachel auf eine andere ziehen (linke Taste)</td><td>tauscht die Plätze (Reihenfolge wird gespeichert) – auch bei vergrößertem Bild</td></tr>
+<tr><td>Mehr Kameras als Plätze im Layout</td><td>Am Rand erscheint „+N Kameras“. Die Maus an den <b>unteren Rand</b> bewegen: eine Leiste mit Minibildern der übrigen Kameras (live) klappt auf. Klick = Vollansicht, auf eine Kachel ziehen = tauschen.</td></tr>
+<tr><td>Rechtsklick</td><td>Kontextmenü: Vollbild, Aufnahme, Schnappschuss, Kamera bearbeiten, Webseite der Kamera, Layout, Rundgang, Bildanpassung, Ansicht, Einstellungen, Hilfe, Sperren, Beenden</td></tr>
+<tr><td>Tasten</td><td><code>1</code>–<code>9</code> Kamera · <code>0</code>/<code>Rücktaste</code> Übersicht · <code>←</code>/<code>→</code>, <code>Bild↑</code>/<code>Bild↓</code>, <code>Leertaste</code> blättern · <code>Esc</code> zurück · <code>F11</code> Fenster-Vollbild · <code>Strg+R</code> Aufnahme · <code>Strg+S</code> Schnappschuss · <code>Strg+E</code> Einstellungen · <code>Strg+T</code> Werkzeugleiste</td></tr>
+<tr><td>Rundgang</td><td>zeigt die Kameras nacheinander groß (Dauer je Kamera in den Einstellungen); <code>Esc</code> beendet</td></tr>
+</table>
+<p>Werkzeug- und Statusleiste sind standardmäßig aus (Rechtsklick → Ansicht). Unter <i>Bildanpassung</i> wählen Sie getrennt für Übersicht und Vollansicht: ganzes Bild mit schwarzen Rändern, Kachel füllen (Rand abgeschnitten) oder strecken.</p>
+
+<h2 id="kameras">Kameras einrichten</h2>
+<p>Rechtsklick auf eine Kamera → <i>Kamera bearbeiten</i> (diese Kamera ist dann vorausgewählt) oder Einstellungen → <i>Kameras</i>.</p>
+<table>
+<tr><th>Feld</th><th>Bedeutung</th></tr>
+<tr><td>Name / Kürzel</td><td>Anzeigename; das Kürzel (z. B. <code>haustuer</code>) wird von Home Assistant benutzt</td></tr>
+<tr><td>Hauptstream (HD)</td><td>z. B. <code>rtsp://192.168.1.20:554/Streaming/Channels/101</code> (Hikvision), <code>rtsp://IP/axis-media/media.amp</code> (Axis), <code>rtsp://IP:554/h264Preview_01_main</code> (Reolink)</td></tr>
+<tr><td>Substream</td><td>kleiner Stream für die Übersicht, z. B. <code>…/Channels/102</code>; „Passenden Substream eintragen“ schlägt ihn vor</td></tr>
+<tr><td>Benutzer / Passwort</td><td>Zugangsdaten der Kamera (werden verschlüsselt gespeichert). Steht <code>benutzer:passwort@</code> in der Adresse, wird es automatisch hierher übernommen.</td></tr>
+<tr><td>Quelle</td><td>Automatisch, RTSP (H.264/H.265/MJPEG), <b>Strom über ffmpeg</b> (HLS-Adressen <code>….m3u8</code>, RTMP, DASH, auch kurze mp4-Clips, die sich wiederholen), HTTP/HTTPS-MJPEG, JPEG-Einzelbilder (auch https – z. B. öffentliche Webcams von Parks, Wetterdiensten und Verkehrsbehörden; „Einzelbild-Takt“ passend einstellen) oder Testbild</td></tr>
+<tr><td>HD verbunden halten</td><td>Vollansicht sofort scharf; aus = weniger Netzlast, Vollbild braucht 1–2 s</td></tr>
+<tr><td>Bildanpassung</td><td>pro Kamera: wie in den Einstellungen, ganzes Bild, Kachel füllen oder strecken (z. B. Panorama-Kameras füllen, Sonne/Erde ganz zeigen)</td></tr>
+<tr><td>Webseite</td><td>„Webseite öffnen“ öffnet die Kamera-Oberfläche im Browser</td></tr>
+</table>
+<p><b>Übernehmen:</b> Einstellungen → <i>Kameras übernehmen</i> liest Kameras aus anderen Programmen (iSpy/Agent DVR <code>objects.xml</code>, Einstellungsdateien, eingefügter Text). <b>ONVIF-Suche</b> findet Kameras im Netz und liest ihre Stream-Adressen.</p>
+<p><b>Codecs:</b> H.264 dekodiert NapCam mit Ciscos OpenH264-Datei (siehe Abschnitt <a href="#decoder">Decoder</a>). H.265 (und auf Wunsch alles) über <b>ffmpeg</b>: <code>ffmpeg.exe</code> in einen Ordner <code>ffmpeg</code> neben NapCam legen oder systemweit installieren (z. B. <code>winget install Gyan.FFmpeg</code>). Ohne ffmpeg nimmt die Übersicht bei H.265-Substreams automatisch den Hauptstream.</p>
+
+<h2 id="layouts">Layouts</h2>
+<p>Reihenfolge: Einstellungen → Ansicht → <i>Kameras, die länger offline sind, nach hinten sortieren</i> (Standard aus, Zeit einstellbar, Standard 10 Minuten ohne Bild): ausgefallene Kameras rücken ans Ende (und damit in die Minibild-Leiste), laufende rücken vor. Die gespeicherte Reihenfolge bleibt dabei unverändert.</p>
+<p>Rechtsklick → <i>Layout …</i> öffnet die Auswahl mit Vorschaubildern: Raster (1 bis 24), Layouts mit 1, 2 oder 3 großen Kacheln (große Kacheln zeigen den Hauptstream) und eigene Ansichten.
+Eigene Ansichten: Einstellungen → <i>Eigene Ansichten</i> → <i>+ Neu</i>, Spalten/Zeilen wählen und im Raster mit der Maus über mehrere Felder ziehen – daraus wird eine große Kachel. Klick auf eine große Kachel entfernt sie.</p>
+
+<h2 id="aufnahme">Aufnahme und Schnappschuss</h2>
+<p>Aufgenommen wird der Hauptstream ohne Umrechnen: H.264/H.265 als MP4 (während der Aufnahme als <code>.mp4.part</code> in absturzsicheren Stücken, beim Beenden wird daraus eine normale MP4; übrig gebliebene <code>.part</code>-Dateien und Aufnahmen älterer Versionen wandelt NapCam beim Start automatisch um; neue Datei alle N Minuten), MJPEG als <code>.mjpeg</code>. Ordner und Dateilänge unter Einstellungen → <i>Aufnahme</i>. Schnappschüsse werden als PNG im selben Ordner gespeichert.</p>
+
+<h2 id="home-assistant">Home Assistant (MQTT)</h2>
+<p>Einstellungen → <i>Home Assistant (MQTT)</i>: Server (meist der Mosquitto-Broker von Home Assistant), Port 1883, Benutzer, Passwort einschalten. Mit „Geräte automatisch anlegen“ erscheinen in Home Assistant je Kamera eine Schaltfläche „… anzeigen“, dazu „Übersicht“, „Ausblenden“ und ein Sensor „Ansicht“.</p>
+<h3>Themen (Topics) – Basis <code>napcam</code></h3>
+<table>
+<tr><th>Topic</th><th>Inhalt</th><th>Wirkung</th></tr>
+<tr><td><code>napcam/show</code></td><td><code>haustuer</code> (Kürzel, Name oder Nummer)</td><td>Fenster nach vorn (auch aus dem Tray), Kamera groß</td></tr>
+<tr><td><code>napcam/show</code></td><td><code>{"camera":"haustuer","timeout":60}</code></td><td>wie oben, nach 60 s zurück zur Übersicht (und in den Tray, falls es dort war)</td></tr>
+<tr><td><code>napcam/show</code></td><td><code>{"cameras":["haustuer","garten"]}</code></td><td>mehrere Kameras gleichzeitig groß</td></tr>
+<tr><td><code>napcam/show</code></td><td><code>{"name":"Klingel","url":"rtsp://…","lores_url":"…","username":"…","password":"…"}</code></td><td>zeigt eine Kamera, die in NapCam nicht eingerichtet ist (wird nicht gespeichert)</td></tr>
+<tr><td><code>napcam/show</code></td><td><code>{"camera":"haustuer","buttons":[…]}</code></td><td>zusätzlich Tasten auf dem Bild</td></tr>
+<tr><td><code>napcam/show/&lt;kamera&gt;</code></td><td>beliebig oder Sekunden</td><td>Kamera groß (Kurzform)</td></tr>
+<tr><td><code>napcam/buttons/&lt;kamera&gt;</code></td><td><code>[{"id":"tuer_auf","label":"Tür öffnen","color":"#2e7d32"}]</code> oder <code>{"buttons":[…],"timeout":60}</code>; leer = entfernen</td><td>bis zu 3 Tasten am unteren Bildrand oder unter dem Bild (Einstellung)</td></tr>
+<tr><td><code>napcam/command</code></td><td><code>grid</code>, <code>show</code>, <code>hide</code>, <code>toggle</code>, <code>record_start haustuer</code>, <code>record_stop haustuer</code>, <code>record_start alle</code>, <code>snapshot haustuer</code>, <code>settings</code>, <code>quit</code></td><td>Befehle</td></tr>
+<tr><td><code>napcam/event</code></td><td><code>{"camera":"haustuer","button":"tuer_auf","label":"Tür öffnen"}</code></td><td><b>von NapCam</b>: Taste wurde gedrückt</td></tr>
+<tr><td><code>napcam/event/&lt;kamera&gt;</code></td><td><code>tuer_auf</code></td><td><b>von NapCam</b>: dieselbe Meldung, einfach auszuwerten</td></tr>
+<tr><td><code>napcam/status</code></td><td><code>online</code> / <code>offline</code></td><td><b>von NapCam</b>, gespeichert (retain), Last Will</td></tr>
+<tr><td><code>napcam/state</code></td><td><code>{"view":"grid","visible":true,"recording":[]}</code></td><td><b>von NapCam</b>, aktuelle Ansicht</td></tr>
+</table>
+<h3>Tasten (buttons)</h3>
+<p>Felder je Taste: <code>id</code> (wird zurückgemeldet), <code>label</code> (Beschriftung), <code>color</code> (Hintergrund: <code>#rrggbb</code> oder <code>red</code>, <code>green</code>, <code>blue</code>, <code>orange</code>, <code>yellow</code>, <code>grey</code>, <code>purple</code>, <code>black</code>, <code>white</code>), <code>text_color</code> (optional), <code>hide_on_press</code> (Tasten nach dem Drücken ausblenden). Mit <code>timeout</code> verschwinden die Tasten nach N Sekunden.</p>
+<h3>Beispiele</h3>
+<pre># Klingel: Haustür-Kamera groß, 60 s, mit zwei Tasten
+automation:
+  - alias: "Klingel zeigt Kamera"
+    trigger:
+      - platform: state
+        entity_id: binary_sensor.klingel
+        to: "on"
+    action:
+      - action: mqtt.publish
+        data:
+          topic: napcam/show
+          payload: >-
+            {"camera": "haustuer", "timeout": 60,
+             "buttons": [
+               {"id": "tuer_auf", "label": "Tür öffnen", "color": "#2e7d32", "hide_on_press": true},
+               {"id": "licht", "label": "Licht", "color": "orange"}]}
+
+# Antwort auf die Taste "Tür öffnen"
+  - alias: "NapCam: Tür öffnen"
+    trigger:
+      - platform: mqtt
+        topic: napcam/event/haustuer
+        payload: tuer_auf
+    action:
+      - action: lock.unlock
+        target:
+          entity_id: lock.haustuer
+
+# Zwei Kameras bei Klingel am Tor
+      - action: mqtt.publish
+        data:
+          topic: napcam/show
+          payload: '{"cameras": ["tor", "einfahrt"], "timeout": 90}'
+
+# Kamera mit Stream-Adresse aus Home Assistant
+      - action: mqtt.publish
+        data:
+          topic: napcam/show
+          payload: '{"name": "Klingel", "url": "rtsp://192.168.1.50:554/stream1", "username": "view", "password": "geheim", "timeout": 60}'
+
+# Aufnahme starten, wenn Bewegung erkannt wird
+      - action: mqtt.publish
+        data:
+          topic: napcam/command
+          payload: record_start garten</pre>
+<p>Ist NapCam gesperrt (Passwort), zeigt ein Klingel-Ereignis die Kamera trotzdem, wenn „Klingel-Ereignis zeigt die Kamera trotz Sperre“ an ist; zurück in der Übersicht ist es wieder gesperrt.</p>
+
+<h2 id="schutz">Passwörter</h2>
+<p>Einstellungen → <i>Ansicht &amp; Verhalten</i> → <i>Zugriffsschutz</i>: ein Passwort für die Kameraansicht (ganzes Programm) und/oder für die Einstellungen. Gespeichert wird nur ein gesalzener Hash. Optional erneut fragen, wenn das Fenster aus dem Tray kommt. Rechtsklick → <i>Sperren</i> sperrt sofort.
+<b>Passwort vergessen:</b> NapCam beenden, in <code>napcam.xml</code> den Inhalt von <code>&lt;view_password&gt;</code> bzw. <code>&lt;settings_password&gt;</code> löschen.</p>
+
+<h2 id="dateien">Dateien im Programmordner</h2>
+<table>
+<tr><td><code>napcam.exe</code></td><td>das Programm</td></tr>
+<tr><td><code>napcam.xml</code></td><td>alle Einstellungen. Kamera- und MQTT-Passwörter sind für Ihr Windows-Konto verschlüsselt (<code>dpapi:…</code>; ein Hash geht nicht, weil die Kamera das echte Passwort braucht). Ein Passwort darf hier auch im Klartext stehen – es wird beim nächsten Speichern verschlüsselt. Auf einem anderen PC/Konto müssen die Passwörter neu eingegeben werden.</td></tr>
+<tr><td><code>lang\en.lang</code></td><td>englische Texte; als Vorlage für weitere Sprachen kopieren (z. B. <code>fr.lang</code>, erste Zeile <code># name = Français</code>, Zeilen <code>Deutscher Text =&gt; Übersetzung</code>). Auswahl unter Ansicht → Sprache.</td></tr>
+<tr><td><code>openh264-2.7.0-win64.dll</code></td><td>H.264-Decoder von Cisco (wird auf Klick geladen)</td></tr>
+<tr><td><code>ffmpeg\ffmpeg.exe</code></td><td>optional, für H.265 – nicht enthalten, selbst beschaffen</td></tr>
+<tr><td><code>NapCam-Hilfe.html</code>, <code>NapCam-Help.html</code>, <code>LIZENZEN.txt</code></td><td>diese Anleitung und die Lizenzen</td></tr>
+</table>
+<p>Befehlszeile: <code>napcam --tray</code> (im Tray starten), <code>napcam --repair-recordings [ordner]</code> (Aufnahmen reparieren), <code>napcam --check-recording datei.mp4 [bild.png]</code> (Aufnahme prüfen), <code>napcam --fetch-decoder</code> (Cisco-Decoder laden), <code>napcam --probe-all</code> (alle Kameras testen, Ergebnis in der Konsole), <code>napcam --probe &lt;adresse&gt; [bild.png]</code> (eine Adresse testen).</p>
+
+<p><b>Quelle „Strom über ffmpeg“:</b> für alles, was ffmpeg lesen kann – vor allem HLS-Adressen (<code>https://…/playlist.m3u8</code>, z. B. Straßenkameras von Verkehrsbehörden). Adressen mit <code>.m3u8</code>, <code>rtmp://</code> usw. erkennt „Automatisch“ selbst. Braucht <code>ffmpeg</code> (siehe unten). Das Bild läuft nur, solange die Kamera sichtbar ist (bis 960 Pixel Breite, 15 Bilder/s); geparkte Ströme werden getrennt und beim Anzeigen neu gestartet (1–3 s). Aufnahme ist bei dieser Quelle nicht möglich.</p>
+<h2 id="decoder">Decoder: H.264 (Cisco) und ffmpeg (extern)</h2>
+<p><b>H.264</b> (fast alle Kameras): NapCam enthält aus Lizenzgründen keinen Decoder, sondern lädt <b>Ciscos offizielle OpenH264-Datei</b> (<code>openh264-2.7.0-win64.dll</code>, ca. 1 MB, BSD-Lizenz). Beim ersten Bedarf fragt NapCam; ein Klick auf <i>Jetzt von Cisco laden</i> holt die Datei von <code>ciscobinary.openh264.org</code>, prüft sie gegen Ciscos Prüfsummen und legt sie neben <code>napcam.exe</code>. Vorher wird nichts geladen. Cisco übernimmt die H.264-Patentgebühren nur für Dateien, die von Cisco selbst geladen werden – deshalb lädt jeder Nutzer sie direkt dort.
+Auch möglich: <i>Datei selbst auswählen</i> (eine von Cisco bezogene Datei), Einstellungen → Ansicht → <i>H.264-Decoder (Cisco)</i>, oder in der Eingabeaufforderung <code>napcam --fetch-decoder</code>. Offline-Rechner: die Datei <code>openh264-2.7.0-win64.dll.bz2</code> von der Cisco-Adresse auf einem anderen PC laden, entpacken und neben <code>napcam.exe</code> legen.</p>
+<p><b>ffmpeg</b> ist <b>nicht enthalten</b> und optional. Es wird als eigenes Programm gestartet für <b>H.265</b>, für Hardware-Dekodierung (Einstellung „Alles über ffmpeg“) und als Ersatz, wenn der eingebaute Decoder bei einer Kamera versagt – oder wenn die Cisco-Datei fehlt. NapCam sucht ffmpeg in dieser Reihenfolge: 1. dem Pfad unter Einstellungen → Ansicht → <i>ffmpeg</i> (Knopf <i>Wählen …</i>), 2. <code>ffmpeg\ffmpeg.exe</code> oder <code>ffmpeg.exe</code> neben <code>napcam.exe</code>, 3. dem Suchpfad (PATH). Bezug: <a href="https://www.gyan.dev/ffmpeg/builds/">gyan.dev/ffmpeg/builds</a> oder <code>winget install Gyan.FFmpeg</code>. Für NapCam genügt <code>ffmpeg.exe</code> (ffprobe wird nicht gebraucht); eine kleine Ausgabe nur mit H.264/H.265 reicht. ffmpeg steht unter der LGPL bzw. GPL, je nach Ausgabe.</p>
+
+<h2 id="probleme">Probleme</h2>
+<table>
+<tr><td>„Kamera antwortet nicht“</td><td>Kamera aus, falsche IP, Port 554 gesperrt</td></tr>
+<tr><td>„Anmeldung abgelehnt“</td><td>Benutzer/Passwort prüfen</td></tr>
+<tr><td>„Kamera hat die Verbindung getrennt“</td><td>zu viele gleichzeitige Verbindungen zur Kamera (andere Programme, doppelte Einträge); „HD verbunden halten“ ausschalten hilft</td></tr>
+<tr><td>„H.265 braucht ffmpeg“</td><td>ffmpeg bereitstellen oder den Substream in der Kamera auf H.264 stellen</td></tr>
+<tr><td>Bildfehler / Klötzchen</td><td>einzelne beschädigte Pakete der Kamera; NapCam überspringt sie. Häufig: Kamera-Einstellung „H.264+ / Smart Codec“ ausschalten, oder RTSP-Übertragung auf UDP stellen.</td></tr>
+</table>
+</body>
+</html>
