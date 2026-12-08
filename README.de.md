@@ -135,7 +135,6 @@ NapCam hat keine Telemetrie, kein Konto und keine Cloud. Es verbindet sich nur m
 
 ## Hinweise
 
-* Frühere Testversionen hießen „CamView“; NapCam übernimmt deren Einstellungen (`camview.xml`) automatisch.
 * Getestet mit Kameras vom Typ Hikvision, Axis und Reolink im LAN. Rückmeldungen und Pull Requests sind willkommen.
 * NapCam wurde mit Hilfe von KI-Programmierwerkzeugen (Anthropic Claude) entwickelt; getestet wurde es vom Autor
   mit echten Kameras.

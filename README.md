@@ -134,7 +134,6 @@ next to the program.
 
 ## Notes
 
-* Earlier test versions were called "CamView"; NapCam takes over their settings (`camview.xml`) automatically.
 * Tested with Hikvision-, Axis- and Reolink-type cameras on a LAN. Reports and pull requests are welcome.
 * NapCam was developed with the help of AI coding tools (Anthropic Claude); it was tested by the author with real cameras.
 * The webcam pictures in the screenshots come from public webcams of the **US National Park Service** and the
