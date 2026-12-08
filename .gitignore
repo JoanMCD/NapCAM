@@ -2,7 +2,7 @@
 /dist
 *.xml.kaputt
 *.xml.tmp
-napcam.xml
+/napcam.xml
 /shots
 /recordings
 *.dll

@@ -74,6 +74,14 @@ The moment you look at them, or the doorbell rings, they are wide awake – no w
 
 Requirements: Windows 10 or 11, 64 bit.
 
+### Try it without your own cameras
+
+The download contains a demo setup with 24 public webcams of US national parks and volcano observatories
+(Grand Canyon, Washington Monument, Crater Lake, Kilauea …): copy `demo
+apcam.xml` next to `napcam.exe`
+**before the first start** (or replace your `napcam.xml` with it) and start NapCam.
+The cameras are listed in [demo/CAMERAS.md](demo/CAMERAS.md).
+
 ### Decoders (not included)
 
 * **H.264** is decoded by **Cisco's OpenH264**. It is *not* part of this repository or of the download:

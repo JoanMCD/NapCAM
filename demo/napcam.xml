@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- NapCam demo settings: 24 public-domain webcams of US national parks (NPS) and volcano observatories (USGS).
+     To try NapCam: copy this file next to napcam.exe (as napcam.xml) and start the program. -->
+<napcam>
+  <cameras>
+    <name>Grand Canyon, Arizona</name>
+    <id>grand_canyon_arizona</id>
+    <enabled>true</enabled>
+    <kind>snapshot</kind>
+    <hires_url>https://home.nps.gov/featurecontent/ard/webcams/images/grcalarge.jpg</hires_url>
+    <lores_url></lores_url>
+    <snapshot_interval_ms>60000</snapshot_interval_ms>
+    <keep_hires_connected>false</keep_hires_connected>
+    <web_url>https://www.nps.gov/grca/learn/photosmultimedia/webcams.htm</web_url>
+    <fit></fit>
+  </cameras>
+  <cameras>
+    <name>Washington Monument, DC</name>
+    <id>washington_monument_dc</id>
+    <enabled>true</enabled>
+    <kind>snapshot</kind>
+    <hires_url>https://home.nps.gov/featurecontent/ard/webcams/images/washlarge.jpg</hires_url>
+    <lores_url></lores_url>
+    <snapshot_interval_ms>60000</snapshot_interval_ms>
+    <keep_hires_connected>false</keep_hires_connected>
+    <web_url>https://www.nps.gov/nama/learn/photosmultimedia/webcams.htm</web_url>
+    <fit></fit>
+  </cameras>
+  <cameras>
+    <name>Crater Lake, Oregon</name>
+    <id>crater_lake_oregon</id>
+    <enabled>true</enabled>
+    <kind>snapshot</kind>
+    <hires_url>https://www.nps.gov/webcams-crla/camerasinnott.jpg</hires_url>
+    <lores_url></lores_url>
+    <snapshot_interval_ms>60000</snapshot_interval_ms>
+    <keep_hires_connected>false</keep_hires_connected>
+    <web_url>https://www.nps.gov/crla/learn/photosmultimedia/webcams.htm</web_url>
+    <fit></fit>
+  </cameras>
+  <cameras>
+    <name>Longs Peak, Colorado</name>
+    <id>longs_peak_colorado</id>
+    <enabled>true</enabled>
+    <kind>snapshot</kind>
+    <hires_url>https://www.nps.gov/webcams-romo/longs_peak.jpg</hires_url>
+    <lores_url></lores_url>
+    <snapshot_interval_ms>60000</snapshot_interval_ms>
+    <keep_hires_connected>false</keep_hires_connected>
+    <web_url>https://www.nps.gov/romo/learn/photosmultimedia/webcams.htm</web_url>
+    <fit></fit>
+  </cameras>
+  <cameras>
+    <name>Kilauea, Hawaii</name>
+    <id>kilauea_hawaii</id>
+    <enabled>true</enabled>
+    <kind>snapshot</kind>
+    <hires_url>https://volcanoes.usgs.gov/observatories/hvo/cams/K2cam/images/M.jpg</hires_url>
+    <lores_url></lores_url>
+    <snapshot_interval_ms>60000</snapshot_interval_ms>
+    <keep_hires_connected>false</keep_hires_connected>
+    <web_url>https://www.usgs.gov/volcanoes/kilauea/webcams</web_url>
+    <fit></fit>
+  </cameras>
+  <cameras>
+    <name>Bryce Canyon, Utah</name>
+    <id>bryce_canyon_utah</id>
+    <enabled>true</enabled>
+    <kind>snapshot</kind>
+    <hires_url>https://home.nps.gov/featurecontent/ard/webcams/images/brdalarge.jpg</hires_url>
+    <lores_url></lores_url>
+    <snapshot_interval_ms>60000</snapshot_interval_ms>
+    <keep_hires_connected>false</keep_hires_connected>
+    <web_url>https://www.nps.gov/brca/learn/photosmultimedia/webcams.htm</web_url>
+    <fit></fit>
+  </cameras>
+  <cameras>
+    <name>Lake Powell, Arizona</name>
+    <id>lake_powell_arizona</id>
+    <enabled>true</enabled>
+    <kind>snapshot</kind>
+    <hires_url>https://www.nps.gov/webcams-glca/ww2.jpg</hires_url>
+    <lores_url></lores_url>
+    <snapshot_interval_ms>60000</snapshot_interval_ms>
+    <keep_hires_connected>false</keep_hires_connected>
+    <web_url>https://www.nps.gov/glca/learn/photosmultimedia/webcams.htm</web_url>
+    <fit></fit>
+  </cameras>
+  <cameras>
+    <name>Yosemite, Merced River</name>
+    <id>yosemite_merced_river</id>
+    <enabled>true</enabled>
+    <kind>snapshot</kind>
+    <hires_url>https://usgs-nims-images.s3.amazonaws.com/overlay/CA_Merced_River_at_Happy_Isles_Bridge_Yosemite/CA_Merced_River_at_Happy_Isles_Bridge_Yosemite_newest.jpg</hires_url>
+    <lores_url></lores_url>
+    <snapshot_interval_ms>60000</snapshot_interval_ms>
+    <keep_hires_connected>false</keep_hires_connected>
+    <web_url>https://apps.usgs.gov/hivis/</web_url>
+    <fit></fit>
+  </cameras>
+  <cameras>
+    <name>Two Medicine, Glacier NP</name>
+    <id>two_medicine_glacier_np</id>
+    <enabled>true</enabled>
+    <kind>snapshot</kind>
+    <hires_url>https://www.nps.gov/webcams-glac/TwoMedicine.jpg</hires_url>
+    <lores_url></lores_url>
+    <snapshot_interval_ms>60000</snapshot_interval_ms>
+    <keep_hires_connected>false</keep_hires_connected>
+    <web_url>https://www.nps.gov/glac/learn/photosmultimedia/webcams.htm</web_url>
+    <fit></fit>
+  </cameras>
+  <cameras>
+    <name>Dinosaur, Utah</name>
+    <id>dinosaur_utah</id>
+    <enabled>true</enabled>
+    <kind>snapshot</kind>
+    <hires_url>https://www.nps.gov/webcams-dino/quarrycamera.jpg</hires_url>
+    <lores_url></lores_url>
+    <snapshot_interval_ms>60000</snapshot_interval_ms>
+    <keep_hires_connected>false</keep_hires_connected>
+    <web_url>https://www.nps.gov/dino/learn/photosmultimedia/webcams.htm</web_url>
+    <fit></fit>
+  </cameras>
+  <cameras>
+    <name>Black Canyon, Colorado</name>
+    <id>black_canyon_colorado</id>
+    <enabled>true</enabled>
+    <kind>snapshot</kind>
+    <hires_url>https://www.nps.gov/webcams-blca/sr2.jpg</hires_url>
+    <lores_url></lores_url>
+    <snapshot_interval_ms>60000</snapshot_interval_ms>
+    <keep_hires_connected>false</keep_hires_connected>
+    <web_url>https://www.nps.gov/blca/learn/photosmultimedia/webcams.htm</web_url>
+    <fit></fit>
+  </cameras>
+  <cameras>
+    <name>El Capitan, Texas</name>
+    <id>el_capitan_texas</id>
+    <enabled>true</enabled>
+    <kind>snapshot</kind>
+    <hires_url>https://www.nps.gov/webcams-gumo/gumo2.jpg</hires_url>
+    <lores_url></lores_url>
+    <snapshot_interval_ms>60000</snapshot_interval_ms>
+    <keep_hires_connected>false</keep_hires_connected>
+    <web_url>https://www.nps.gov/gumo/learn/photosmultimedia/webcams.htm</web_url>
+    <fit></fit>
+  </cameras>
+  <cameras>
+    <name>Big Bend, Texas</name>
+    <id>big_bend_texas</id>
+    <enabled>true</enabled>
+    <kind>snapshot</kind>
+    <hires_url>https://home.nps.gov/featurecontent/ard/webcams/images/bibelarge.jpg</hires_url>
+    <lores_url></lores_url>
+    <snapshot_interval_ms>60000</snapshot_interval_ms>
+    <keep_hires_connected>false</keep_hires_connected>
+    <web_url>https://www.nps.gov/bibe/learn/photosmultimedia/webcams.htm</web_url>
+    <fit></fit>
+  </cameras>
+  <cameras>
+    <name>Mount Rainier, Washington</name>
+    <id>mount_rainier_washington</id>
+    <enabled>true</enabled>
+    <kind>snapshot</kind>
+    <hires_url>https://www.nps.gov/webcams-mora/mountain.jpg</hires_url>
+    <lores_url></lores_url>
+    <snapshot_interval_ms>60000</snapshot_interval_ms>
+    <keep_hires_connected>false</keep_hires_connected>
+    <web_url>https://www.nps.gov/mora/learn/photosmultimedia/webcams.htm</web_url>
+    <fit></fit>
+  </cameras>
+  <cameras>
+    <name>Sequoia, California</name>
+    <id>sequoia_california</id>
+    <enabled>true</enabled>
+    <kind>snapshot</kind>
+    <hires_url>https://home.nps.gov/featurecontent/ard/webcams/images/sekilarge.jpg</hires_url>
+    <lores_url></lores_url>
+    <snapshot_interval_ms>60000</snapshot_interval_ms>
+    <keep_hires_connected>false</keep_hires_connected>
+    <web_url>https://www.nps.gov/seki/learn/photosmultimedia/webcams.htm</web_url>
+    <fit></fit>
+  </cameras>
+  <cameras>
+    <name>Mauna Loa, Hawaii</name>
+    <id>mauna_loa_hawaii</id>
+    <enabled>true</enabled>
+    <kind>snapshot</kind>
+    <hires_url>https://volcanoes.usgs.gov/observatories/hvo/cams/MLcam/images/M.jpg</hires_url>
+    <lores_url></lores_url>
+    <snapshot_interval_ms>60000</snapshot_interval_ms>
+    <keep_hires_connected>false</keep_hires_connected>
+    <web_url>https://www.usgs.gov/volcanoes/mauna-loa/webcams</web_url>
+    <fit></fit>
+  </cameras>
+  <cameras>
+    <name>Painted Canyon, N. Dakota</name>
+    <id>painted_canyon_n_dakota</id>
+    <enabled>true</enabled>
+    <kind>snapshot</kind>
+    <hires_url>https://home.nps.gov/featurecontent/ard/webcams/images/throlarge.jpg</hires_url>
+    <lores_url></lores_url>
+    <snapshot_interval_ms>60000</snapshot_interval_ms>
+    <keep_hires_connected>false</keep_hires_connected>
+    <web_url>https://www.nps.gov/thro/learn/photosmultimedia/webcams.htm</web_url>
+    <fit></fit>
+  </cameras>
+  <cameras>
+    <name>Great Smoky Mountains</name>
+    <id>great_smoky_mountains</id>
+    <enabled>true</enabled>
+    <kind>snapshot</kind>
+    <hires_url>https://home.nps.gov/featurecontent/ard/webcams/images/grsmlarge.jpg</hires_url>
+    <lores_url></lores_url>
+    <snapshot_interval_ms>60000</snapshot_interval_ms>
+    <keep_hires_connected>false</keep_hires_connected>
+    <web_url>https://www.nps.gov/grsm/learn/photosmultimedia/webcams.htm</web_url>
+    <fit></fit>
+  </cameras>
+  <cameras>
+    <name>Shenandoah, Virginia</name>
+    <id>shenandoah_virginia</id>
+    <enabled>true</enabled>
+    <kind>snapshot</kind>
+    <hires_url>https://home.nps.gov/featurecontent/ard/webcams/images/shenlarge.jpg</hires_url>
+    <lores_url></lores_url>
+    <snapshot_interval_ms>60000</snapshot_interval_ms>
+    <keep_hires_connected>false</keep_hires_connected>
+    <web_url>https://www.nps.gov/shen/learn/photosmultimedia/webcams.htm</web_url>
+    <fit></fit>
+  </cameras>
+  <cameras>
+    <name>New River Gorge, W. Va.</name>
+    <id>new_river_gorge_w_va</id>
+    <enabled>true</enabled>
+    <kind>snapshot</kind>
+    <hires_url>https://www.nps.gov/webcams-neri/image.jpg</hires_url>
+    <lores_url></lores_url>
+    <snapshot_interval_ms>60000</snapshot_interval_ms>
+    <keep_hires_connected>false</keep_hires_connected>
+    <web_url>https://www.nps.gov/neri/learn/photosmultimedia/webcams.htm</web_url>
+    <fit></fit>
+  </cameras>
+  <cameras>
+    <name>Glacier Bay, Alaska</name>
+    <id>glacier_bay_alaska</id>
+    <enabled>true</enabled>
+    <kind>snapshot</kind>
+    <hires_url>https://www.nps.gov/webcams-glba/TlingitTrail.jpg</hires_url>
+    <lores_url></lores_url>
+    <snapshot_interval_ms>60000</snapshot_interval_ms>
+    <keep_hires_connected>false</keep_hires_connected>
+    <web_url>https://www.nps.gov/glba/learn/photosmultimedia/webcams.htm</web_url>
+    <fit></fit>
+  </cameras>
+  <cameras>
+    <name>Denali, Alaska</name>
+    <id>denali_alaska</id>
+    <enabled>true</enabled>
+    <kind>snapshot</kind>
+    <hires_url>https://home.nps.gov/featurecontent/ard/webcams/images/denalarge.jpg</hires_url>
+    <lores_url></lores_url>
+    <snapshot_interval_ms>60000</snapshot_interval_ms>
+    <keep_hires_connected>false</keep_hires_connected>
+    <web_url>https://www.nps.gov/dena/learn/photosmultimedia/webcams.htm</web_url>
+    <fit></fit>
+  </cameras>
+  <cameras>
+    <name>Roosevelt Arch, Yellowstone</name>
+    <id>roosevelt_arch_yellowstone</id>
+    <enabled>true</enabled>
+    <kind>snapshot</kind>
+    <hires_url>https://www.nps.gov/webcams-yell/mammoth_arch.jpg</hires_url>
+    <lores_url></lores_url>
+    <snapshot_interval_ms>60000</snapshot_interval_ms>
+    <keep_hires_connected>false</keep_hires_connected>
+    <web_url>https://www.nps.gov/yell/learn/photosmultimedia/webcams.htm</web_url>
+    <fit></fit>
+  </cameras>
+  <cameras>
+    <name>Acadia, Maine</name>
+    <id>acadia_maine</id>
+    <enabled>true</enabled>
+    <kind>snapshot</kind>
+    <hires_url>https://home.nps.gov/featurecontent/ard/webcams/images/acadlarge.jpg</hires_url>
+    <lores_url></lores_url>
+    <snapshot_interval_ms>60000</snapshot_interval_ms>
+    <keep_hires_connected>false</keep_hires_connected>
+    <web_url>https://www.nps.gov/acad/learn/photosmultimedia/webcams.htm</web_url>
+    <fit></fit>
+  </cameras>
+  <view>
+    <layout>g2t8</layout>
+    <language>en</language>
+    <fit_grid>fill</fit_grid>
+    <fit_single>fit</fit_single>
+    <show_names>true</show_names>
+    <show_clock>true</show_clock>
+    <close_to_tray>true</close_to_tray>
+    <start_in_tray>false</start_in_tray>
+  </view>
+  <window>
+    <w>1600</w>
+    <h>900</h>
+  </window>
+</napcam>
