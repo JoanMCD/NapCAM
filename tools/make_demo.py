@@ -86,7 +86,7 @@ PARKS = [
     ('Black Canyon, Colorado', 'North America', NPS + 'webcams-blca/sr2.jpg', 60, '', nps('blca'), NPSSRC),
     ('El Capitan, Texas', 'North America', NPS + 'webcams-gumo/gumo2.jpg', 60, '', nps('gumo'), NPSSRC),
     ('Big Bend, Texas', 'North America', ARD.format('bibe'), 60, '', nps('bibe'), NPSSRC),
-    ('Joshua Tree, California', 'North America', ARD.format('jotr'), 60, '', nps('jotr'), NPSSRC),
+    ('Mount Rainier, Washington', 'North America', NPS + 'webcams-mora/mountain.jpg', 60, '', nps('mora'), NPSSRC),
     ('Sequoia, California', 'North America', ARD.format('seki'), 60, '', nps('seki'), NPSSRC),
     ('Mauna Loa, Hawaii', 'North America', 'https://volcanoes.usgs.gov/observatories/hvo/cams/MLcam/images/M.jpg', 60, '', 'https://www.usgs.gov/volcanoes/mauna-loa/webcams', USGSSRC),
     ('Painted Canyon, N. Dakota', 'North America', ARD.format('thro'), 60, '', nps('thro'), NPSSRC),
