@@ -12,7 +12,7 @@
 <p align="center">
   <a href="README.de.md">Deutsch</a> ·
   <a href="https://github.com/JoanMCD/napcam/releases/latest">Download</a> ·
-  <a href="docs/NapCam-Help.html">Manual</a>
+  <a href="docs/MANUAL.md">Manual</a>
 </p>
 
 <p align="center">
@@ -115,7 +115,7 @@ automation:
 
 A button press comes back as `napcam/event/frontdoor` with the payload `open`.
 Further topics: `napcam/command` (`grid`, `show`, `hide`, `record_start <camera>`, `snapshot <camera>` …),
-`napcam/status`, `napcam/state`. Full list and examples: manual, chapter "Home Assistant"
+`napcam/status`, `napcam/state`. Full list and examples: [manual, chapter "Home Assistant"](docs/MANUAL.md#home-assistant-mqtt)
 (also shown in the settings, with your own camera names filled in).
 
 ## Build from source

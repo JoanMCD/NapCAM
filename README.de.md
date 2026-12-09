@@ -12,7 +12,7 @@
 <p align="center">
   <a href="README.md">English</a> ·
   <a href="https://github.com/JoanMCD/napcam/releases/latest">Download</a> ·
-  <a href="docs/NapCam-Hilfe.html">Anleitung</a>
+  <a href="docs/ANLEITUNG.md">Anleitung</a>
 </p>
 
 <p align="center">
@@ -116,7 +116,7 @@ automation:
 
 Ein Tastendruck kommt als `napcam/event/haustuer` mit dem Inhalt `auf` zurück.
 Weitere Topics: `napcam/command` (`grid`, `show`, `hide`, `record_start <Kamera>`, `snapshot <Kamera>` …),
-`napcam/status`, `napcam/state`. Vollständige Liste und Beispiele: Anleitung, Kapitel „Home Assistant“
+`napcam/status`, `napcam/state`. Vollständige Liste und Beispiele: [Anleitung, Kapitel „Home Assistant“](docs/ANLEITUNG.md#home-assistant-mqtt)
 (auch in den Einstellungen, dort mit Ihren eigenen Kameranamen).
 
 ## Selbst bauen
